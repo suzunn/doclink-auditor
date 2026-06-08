@@ -1,3 +1,9 @@
+/**
+ * Create a GitHub-style heading slug from Markdown heading text.
+ *
+ * @param {string} text Heading text to slugify.
+ * @returns {string}
+ */
 export function slugifyHeading(text) {
   const plain = text
     .replace(/<[^>]+>/g, '')
@@ -16,6 +22,12 @@ export function slugifyHeading(text) {
   return plain || 'section';
 }
 
+/**
+ * Build the set of anchor IDs available in a Markdown document.
+ *
+ * @param {string} content Markdown source.
+ * @returns {Set<string>} GitHub-style heading slugs and inline HTML anchors.
+ */
 export function buildAnchorIndex(content) {
   const anchors = new Set();
   const counts = new Map();
@@ -48,6 +60,14 @@ export function buildAnchorIndex(content) {
   return anchors;
 }
 
+/**
+ * Extract inline links, image links, reference definitions, reference links, and
+ * HTTP autolinks from Markdown content while ignoring fenced and inline code.
+ *
+ * @param {string} content Markdown source.
+ * @param {string} file Source file path attached to each returned link.
+ * @returns {object[]}
+ */
 export function extractMarkdownLinks(content, file) {
   const definitions = collectReferenceDefinitions(content);
   const links = [];
@@ -87,10 +107,22 @@ export function extractMarkdownLinks(content, file) {
   return links;
 }
 
+/**
+ * Normalize a reference label the same way Markdown reference matching does.
+ *
+ * @param {string} label Reference label text.
+ * @returns {string}
+ */
 export function normalizeReferenceLabel(label) {
   return label.trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
+/**
+ * Decode and trim a URL fragment before anchor lookup.
+ *
+ * @param {string} fragment Fragment with or without a leading hash.
+ * @returns {string}
+ */
 export function normalizeFragment(fragment) {
   if (!fragment) {
     return '';

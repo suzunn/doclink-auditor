@@ -6,6 +6,21 @@ import { checkHttpUrl } from './http.js';
 
 const SKIPPED_SCHEMES = new Set(['mailto:', 'tel:', 'data:', 'javascript:', 'ftp:']);
 
+/**
+ * Audit a Markdown tree for missing files, missing anchors, unresolved
+ * references, and optionally unreachable remote links.
+ *
+ * @param {object} [options]
+ * @param {string} [options.root] Directory used as the audit root.
+ * @param {string[]} [options.files] Relative files to scan instead of walking root.
+ * @param {string[]} [options.ignore] Directory names or relative paths to skip.
+ * @param {string[]} [options.include] Markdown file extensions to include.
+ * @param {boolean} [options.checkHttp] Whether to probe remote HTTP links.
+ * @param {number} [options.timeoutMs] Remote link timeout in milliseconds.
+ * @param {number} [options.concurrency] Maximum parallel remote link checks.
+ * @param {Function} [options.checkHttpUrl] Optional remote checker for tests.
+ * @returns {Promise<{summary: object, issues: object[]}>}
+ */
 export async function auditDocs(options = {}) {
   const root = path.resolve(options.root || process.cwd());
   const include = options.include || ['.md', '.markdown'];

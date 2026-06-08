@@ -1,0 +1,6 @@
+.github/
+test/
+coverage/
+tmp/
+.npm-cache/
+*.log

@@ -1,0 +1,33 @@
+{
+  "name": "doclink-auditor",
+  "version": "0.1.0",
+  "description": "I audit Markdown documentation links and anchors before broken docs ship.",
+  "type": "module",
+  "bin": {
+    "doclink-auditor": "./src/cli.js"
+  },
+  "scripts": {
+    "lint": "node scripts/check-syntax.js",
+    "test": "node --test",
+    "ci": "npm run lint && npm test"
+  },
+  "keywords": [
+    "markdown",
+    "links",
+    "documentation",
+    "cli",
+    "audit"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/suzunn/doclink-auditor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/suzunn/doclink-auditor/issues"
+  },
+  "homepage": "https://github.com/suzunn/doclink-auditor#readme"
+}

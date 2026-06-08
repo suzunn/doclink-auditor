@@ -1,3 +1,9 @@
+/**
+ * Render audit results as a human-readable terminal report.
+ *
+ * @param {{summary: object, issues: object[]}} result Audit result.
+ * @returns {string}
+ */
 export function renderTextReport(result) {
   const { summary, issues } = result;
   const lines = [
@@ -29,6 +35,12 @@ export function renderTextReport(result) {
   return `${lines.join('\n')}\n`;
 }
 
+/**
+ * Render audit results as pretty-printed JSON with a trailing newline.
+ *
+ * @param {{summary: object, issues: object[]}} result Audit result.
+ * @returns {string}
+ */
 export function renderJsonReport(result) {
   return `${JSON.stringify(result, null, 2)}\n`;
 }

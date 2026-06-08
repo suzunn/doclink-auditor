@@ -1,3 +1,13 @@
+/**
+ * Probe a remote URL with HEAD first and GET as a fallback for servers that do
+ * not support HEAD.
+ *
+ * @param {string} url Remote URL to check.
+ * @param {object} [options]
+ * @param {number} [options.timeoutMs] Request timeout in milliseconds.
+ * @param {Function} [options.fetchImpl] Fetch implementation to use.
+ * @returns {Promise<{ok: boolean, severity: string, code: string, message: string, status?: number}>}
+ */
 export async function checkHttpUrl(url, options = {}) {
   const timeoutMs = options.timeoutMs || 5000;
   const fetchImpl = options.fetchImpl || globalThis.fetch;

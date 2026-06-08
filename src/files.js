@@ -1,6 +1,16 @@
 import { readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 
+/**
+ * Find Markdown files under a file or directory root using extension and ignore
+ * filters that match the CLI defaults.
+ *
+ * @param {string} root File or directory to scan.
+ * @param {object} [options]
+ * @param {string[]} [options.include] File extensions to include.
+ * @param {string[]} [options.ignore] Directory names or relative paths to skip.
+ * @returns {Promise<string[]>} Sorted absolute Markdown file paths.
+ */
 export async function findMarkdownFiles(root, options = {}) {
   const resolvedRoot = path.resolve(root);
   const include = new Set((options.include || ['.md', '.markdown']).map((item) => item.toLowerCase()));
@@ -44,6 +54,12 @@ function shouldIgnore(relative, basename, ignore) {
   });
 }
 
+/**
+ * Convert a platform-specific path into slash-separated form for stable reports.
+ *
+ * @param {string} value Path to normalize.
+ * @returns {string}
+ */
 export function toPosix(value) {
   return value.split(path.sep).join('/');
 }

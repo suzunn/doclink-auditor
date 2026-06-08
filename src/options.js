@@ -1,6 +1,10 @@
 export const DEFAULT_IGNORE = ['.git', 'node_modules', 'dist', 'coverage'];
 export const DEFAULT_INCLUDE = ['.md', '.markdown'];
 
+/**
+ * Error type used for invalid CLI options so callers can distinguish usage
+ * failures from runtime audit failures.
+ */
 export class UsageError extends Error {
   constructor(message) {
     super(message);
@@ -8,6 +12,14 @@ export class UsageError extends Error {
   }
 }
 
+/**
+ * Parse CLI arguments into normalized audit options.
+ *
+ * @param {string[]} argv Command-line arguments without the executable name.
+ * @param {object} [env]
+ * @param {string} [env.cwd] Default root directory.
+ * @returns {object}
+ */
 export function parseArgs(argv, env = { cwd: process.cwd() }) {
   const options = {
     root: env.cwd,
@@ -71,6 +83,11 @@ export function parseArgs(argv, env = { cwd: process.cwd() }) {
   return options;
 }
 
+/**
+ * Render the CLI help text.
+ *
+ * @returns {string}
+ */
 export function helpText() {
   return [
     'Usage: doclink-auditor [options]',

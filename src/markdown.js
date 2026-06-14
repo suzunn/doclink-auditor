@@ -202,12 +202,42 @@ function extractReferenceLinks(line, masked, lineNumber, file, definitions) {
   const links = [];
 
   for (let index = 0; index < masked.length; index += 1) {
-    if (masked[index] !== '[' || (index > 0 && masked[index - 1] === '!')) {
+    const isImage = masked[index] === '!' && masked[index + 1] === '[';
+    const startsReference = masked[index] === '[' || isImage;
+    if (!startsReference) {
       continue;
     }
 
-    const closeText = findClosing(masked, index, '[', ']');
-    if (closeText === -1 || masked[closeText + 1] !== '[') {
+    if (!isImage && index > 0 && masked[index - 1] === '!') {
+      continue;
+    }
+
+    const openBracket = isImage ? index + 1 : index;
+    const closeText = findClosing(masked, openBracket, '[', ']');
+    if (closeText === -1) {
+      continue;
+    }
+
+    const text = line.slice(openBracket + 1, closeText);
+    if (masked[closeText + 1] !== '[') {
+      const normalized = normalizeReferenceLabel(text);
+      const target = definitions.get(normalized);
+      if (!target) {
+        continue;
+      }
+
+      links.push({
+        file,
+        line: lineNumber,
+        column: index + 1,
+        kind: isImage ? 'image-reference' : 'reference',
+        text,
+        label: text,
+        target,
+        raw: line.slice(index, closeText + 1)
+      });
+
+      index = closeText;
       continue;
     }
 
@@ -216,7 +246,6 @@ function extractReferenceLinks(line, masked, lineNumber, file, definitions) {
       continue;
     }
 
-    const text = line.slice(index + 1, closeText);
     const label = line.slice(closeText + 2, closeLabel) || text;
     const normalized = normalizeReferenceLabel(label);
     const target = definitions.get(normalized);
@@ -225,7 +254,7 @@ function extractReferenceLinks(line, masked, lineNumber, file, definitions) {
       file,
       line: lineNumber,
       column: index + 1,
-      kind: target ? 'reference' : 'missing-reference',
+      kind: target ? (isImage ? 'image-reference' : 'reference') : 'missing-reference',
       text,
       label,
       target: target || '',

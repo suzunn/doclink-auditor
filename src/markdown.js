@@ -12,8 +12,6 @@ export function slugifyHeading(text) {
     .replace(/\s+#*\s*$/, '')
     .trim()
     .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^\p{L}\p{N}\s_-]/gu, '')
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-')

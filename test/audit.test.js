@@ -81,6 +81,19 @@ test('auditDocs decodes encoded local paths before resolving files', async () =>
   assert.deepEqual(result.issues, []);
 });
 
+test('auditDocs preserves Unicode characters in GitHub-style anchors', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'doclink-auditor-'));
+  await writeFile(path.join(root, 'README.md'), [
+    '# Café Başlangıç',
+    '[Jump to the section](#café-başlangıç)'
+  ].join('\n'));
+
+  const result = await auditDocs({ root, ignore: [], include: ['.md'] });
+
+  assert.equal(result.summary.errors, 0);
+  assert.deepEqual(result.issues, []);
+});
+
 test('auditDocs warns when fragments point at non-Markdown files', async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'doclink-auditor-'));
   await mkdir(path.join(root, 'assets'));

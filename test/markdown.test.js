@@ -5,6 +5,8 @@ import { buildAnchorIndex, extractMarkdownLinks, slugifyHeading } from '../src/m
 test('slugifyHeading creates stable GitHub-style slugs', () => {
   assert.equal(slugifyHeading('Install & Configure `CLI`'), 'install-configure-cli');
   assert.equal(slugifyHeading('  Release Notes ### '), 'release-notes');
+  assert.equal(slugifyHeading('Café Başlangıç'), 'café-başlangıç');
+  assert.equal(slugifyHeading('Привет мир'), 'привет-мир');
 });
 
 test('buildAnchorIndex tracks duplicate headings and inline HTML anchors', () => {
